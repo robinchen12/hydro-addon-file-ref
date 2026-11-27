@@ -1,0 +1,8 @@
+{
+  "name": "file-ref",
+  "version": "0.2.2",
+  "description": "让「附件引用」file://文件名 在题目/比赛/作业/训练四类容器页面上都能用。file:// 不是链接，是 Hydro 的附件引用写法（附件预览弹窗里「复制链接」复制的就是它），服务端渲染前要替换成本容器的真实地址；Hydro 自己只换了「题目题面、比赛正文、作业正文、训练简介」四处，训练每个章节（section）的正文、以及同一页里内联渲染的讨论/评论正文都没换，于是从附件列表复制来的 file://xxx.mp4 粘进去就变成死地址（图片不显示、视频播不了，markdown-it 还会直接拦掉 file: 协议）。本插件在模板渲染前按与 Hydro 完全一致的规则补上训练章节与内联讨论（前缀 ./<tid>/file/、./<tid>/file/public/），并顺手兜底训练简介/作业正文/比赛正文；题目题面故意不碰（核心会先按 additional_file 校验）。只改本次响应数据、不动数据库。0.2.1：修「字符串类型的根字段被漏掉」的 bug（如 tdoc.content）。0.2.2：去掉题目题面的无条件替换，避免把写错的引用硬变成链接。",
+  "main": "index.ts",
+  "keywords": ["hydrooj", "training", "contest", "homework", "attachment", "file-reference", "训练", "附件引用"],
+  "license": "AGPL-3.0"
+}
